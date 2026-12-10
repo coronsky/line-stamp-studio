@@ -1,0 +1,51 @@
+@import "tailwindcss";
+@import "@fontsource/m-plus-rounded-1c/800.css";
+@import "@fontsource/zen-maru-gothic/700.css";
+@import "@fontsource/dela-gothic-one/400.css";
+
+@theme {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-sub: var(--sub);
+  --color-accent: var(--accent);
+  --color-accent2: var(--accent2);
+  --color-line: var(--line);
+}
+
+:root, [data-theme="natural"] {
+  --bg: #fbf6ee; --card: #ffffff; --ink: #4a3426; --sub: #8a7262; --accent: #c9794a; --accent2: #7fa36b; --line: #eadfce;
+}
+[data-theme="retro"] {
+  --bg: #f4ead5; --card: #fff8e8; --ink: #3d2b1f; --sub: #7d6650; --accent: #d9534f; --accent2: #2f7f8a; --line: #e0cfa8;
+}
+[data-theme="neon"] {
+  --bg: #14101f; --card: #1f1930; --ink: #f6f0ff; --sub: #b4a6d6; --accent: #ff4fb4; --accent2: #33f0d0; --line: #3a2f57;
+}
+[data-theme="dark"] {
+  --bg: #1b1916; --card: #26231f; --ink: #efe8de; --sub: #a59a8c; --accent: #e09a6a; --accent2: #9cc08a; --line: #3a352f;
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent; overscroll-behavior: none;
+  -webkit-user-select: none; user-select: none;
+}
+input, textarea, select { user-select: text; -webkit-user-select: text; font: inherit; color: inherit; }
+.pt-safe { padding-top: env(safe-area-inset-top); }
+.pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+.checker {
+  background-color: #fff;
+  background-image: linear-gradient(45deg,#e6e6e6 25%,transparent 25%),linear-gradient(-45deg,#e6e6e6 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e6e6e6 75%),linear-gradient(-45deg,transparent 75%,#e6e6e6 75%);
+  background-size: 16px 16px; background-position: 0 0,0 8px,8px -8px,-8px 0;
+}
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:.4rem; min-height:48px; padding:0 1rem; border-radius:14px; font-weight:800; background:var(--accent); color:#fff; transition:transform .08s; }
+.btn:active { transform: scale(.97); }
+.btn:disabled { opacity: .45; }
+.btn-ghost { background: transparent; color: var(--ink); border: 2px solid var(--line); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; }
+.field { width:100%; min-height:44px; padding:.5rem .75rem; border-radius:12px; border:2px solid var(--line); background:var(--bg); }
+.label { font-size: .8rem; color: var(--sub); font-weight: 800; }
+input[type=range] { width: 100%; accent-color: var(--accent); height: 32px; }
